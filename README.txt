@@ -92,9 +92,10 @@ Notes for Presentation
 GitHub Pages Deployment
 1. Create or open the GitHub repository `rainbowmole/cybercrime_law_advisor_expert_system`.
 2. Upload the project files to the repository root so `index.html` is at the top level.
-3. In GitHub repo settings, open Pages and set Source to deploy from the `main` branch and `/ (root)` folder.
-4. Wait for the Pages build to finish, then open the published site from the repository Pages URL.
-5. This project is static, so no backend or build step is required.
+3. In GitHub repo settings, open Pages and set Source to `GitHub Actions`.
+4. Push to `main` and wait for the `Deploy to GitHub Pages` workflow to finish.
+5. Open the published site from the repository Pages URL.
+6. This project is static, so no backend or build step is required.
 
 Live URL pattern
 - Project site: `https://rainbowmole.github.io/cybercrime_law_advisor_expert_system/`
