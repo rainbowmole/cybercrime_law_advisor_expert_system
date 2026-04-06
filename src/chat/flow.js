@@ -13,11 +13,37 @@ const PHASE_TRANSITIONS = {
   results: ["incident"]
 };
 
-function conditionEvidence(conditions) {
-  const pieces = Object.entries(conditions).map(([flag, expected]) => {
-    return flag + "=" + expected;
-  });
-  return pieces.join(", ");
+const CONDITION_LABELS = {
+  unauthorizedAccess: "Account, device, or system access was done without permission.",
+  dataManipulated: "A file, account record, or other data was modified, stolen, or deleted.",
+  moneyLost: "Money was lost or sent because of the incident.",
+  deception: "False identity, fake promises, or other deception was used.",
+  notInvestmentRelated: "The incident was not tied to an investment offer.",
+  intimateContentShared: "Intimate photos or videos were shared online.",
+  withoutConsent: "The intimate content was shared without consent.",
+  harassed: "Harassment, threats, or bullying were reported online.",
+  onlinePlatform: "The harassment happened through a social media or chat platform.",
+  repeated: "The harassment happened more than once.",
+  investmentRelated: "The incident involved an investment offer such as crypto, forex, stocks, or guaranteed returns.",
+  fraud: "Financial loss, deception, and an investment-related offer appeared together."
+};
+
+function describeCondition(flag, expected) {
+  const label = CONDITION_LABELS[flag];
+  if (!label) {
+    return flag + " is " + (expected ? "true" : "false");
+  }
+
+  if (expected === false) {
+    return "It was not the case that " + label.charAt(0).toLowerCase() + label.slice(1);
+  }
+
+  return label;
+}
+
+function buildMatchedConditionsHtml(conditions) {
+  const items = Object.entries(conditions).map(([flag, expected]) => describeCondition(flag, expected));
+  return "<strong>This is matched to the case because of the following:</strong>" + buildBulletList(items);
 }
 
 function buildConfirmationHtml(extracted) {
@@ -310,8 +336,7 @@ export function createChatController({ state, render, hooks }) {
           "<strong>Diagnosis:</strong> " + escapeHtml(rule.diagnosis) + "<br>" +
           "<strong>Law:</strong> " + escapeHtml(rule.lawBasis.law) + "<br>" +
           "<strong>Section(s):</strong> " + escapeHtml(rule.lawBasis.sections.join(", ")) + "<br>" +
-          "<strong>Why this matched:</strong> " +
-          escapeHtml(conditionEvidence(rule.conditions)) + "<br>" +
+          buildMatchedConditionsHtml(rule.conditions) +
           "<strong>Explanation:</strong> " + escapeHtml(rule.explanation) + "<br>" +
           "<strong>Recommended action:</strong> " + escapeHtml(rule.recommendedAction) +
           "</div>";
@@ -338,10 +363,7 @@ export function createChatController({ state, render, hooks }) {
 
     state.confirmationMessageIndex = botMessage(
       "Please review the case summary below. Does this accurately reflect your incident?",
-      [
-        { label: "Yes, accurate", action: "confirm_yes" },
-        { label: "Edit message", action: "confirm_edit" }
-      ],
+      [{ label: "Yes, accurate", action: "confirm_yes" }],
       html
     );
   }
@@ -353,10 +375,7 @@ export function createChatController({ state, render, hooks }) {
     const confirmationMessage = {
       sender: "bot",
       text: "Please review the case summary below. Does this accurately reflect your incident?",
-      options: [
-        { label: "Yes, accurate", action: "confirm_yes" },
-        { label: "Edit message", action: "confirm_edit" }
-      ],
+      options: [{ label: "Yes, accurate", action: "confirm_yes" }],
       html
     };
 
@@ -389,6 +408,21 @@ export function createChatController({ state, render, hooks }) {
     input.focus();
     input.setSelectionRange(0, input.value.length);
     render();
+  }
+
+  function cancelUserMessageEdit() {
+    if (state.phase !== "edit_incident") {
+      return;
+    }
+
+    state.editingMessageIndex = -1;
+    if (hooks.inputEl) {
+      hooks.inputEl.value = "";
+      hooks.inputEl.style.height = "auto";
+    }
+    transitionTo("confirm");
+    render();
+    refreshIncidentConfirmation();
   }
 
   function startConversation() {
@@ -587,6 +621,11 @@ export function createChatController({ state, render, hooks }) {
       return;
     }
 
+    if (action === "cancel_edit") {
+      cancelUserMessageEdit();
+      return;
+    }
+
     if (action === "restart") {
       startConversation();
       render();
@@ -605,6 +644,7 @@ export function createChatController({ state, render, hooks }) {
     handleFreeText,
     handleAction: handleActionWithSource,
     answerPendingQuestion,
-    startUserMessageEdit
+    startUserMessageEdit,
+    cancelUserMessageEdit
   };
 }

@@ -4,6 +4,7 @@ import { renderComposer } from "./ui/renderComposer.js";
 import { createChatController } from "./chat/flow.js";
 
 const state = createInitialState();
+let scrollTimer = null;
 
 function autoResizeComposer(inputEl) {
   if (!inputEl) {
@@ -18,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     formEl: document.getElementById("composerForm"),
     inputEl: document.getElementById("composerInput"),
     sendBtnEl: document.getElementById("sendBtn"),
+    cancelBtnEl: document.getElementById("cancelEditBtn"),
     restartBtnEl: document.getElementById("restartBtn"),
     messagesEl: document.getElementById("messages")
   };
@@ -31,7 +33,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     renderComposer(state, {
       inputEl: hooks.inputEl,
-      sendBtnEl: hooks.sendBtnEl
+      sendBtnEl: hooks.sendBtnEl,
+      cancelBtnEl: hooks.cancelBtnEl
     });
   };
 
@@ -39,6 +42,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
   hooks.inputEl.addEventListener("input", () => {
     autoResizeComposer(hooks.inputEl);
+  });
+
+  hooks.messagesEl.addEventListener("scroll", () => {
+    hooks.messagesEl.classList.add("scrolling");
+    window.clearTimeout(scrollTimer);
+    scrollTimer = window.setTimeout(() => {
+      hooks.messagesEl.classList.remove("scrolling");
+    }, 1500);
   });
 
   hooks.inputEl.addEventListener("keydown", evt => {
@@ -57,6 +68,11 @@ document.addEventListener("DOMContentLoaded", () => {
     hooks.inputEl.value = "";
     autoResizeComposer(hooks.inputEl);
     controller.handleFreeText(value);
+  });
+
+  hooks.cancelBtnEl.addEventListener("click", evt => {
+    evt.preventDefault();
+    controller.cancelUserMessageEdit();
   });
 
   hooks.restartBtnEl.addEventListener("click", () => {

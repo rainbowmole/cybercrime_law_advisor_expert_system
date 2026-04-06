@@ -1,3 +1,7 @@
+html {
+  height: 100%;
+}
+
 :root {
   --bg: #f7f5f1;
   --surface: #ffffff;
@@ -16,7 +20,8 @@
 
 body {
   margin: 0;
-  min-height: 100vh;
+  height: 100%;
+  overflow: hidden;
   font-family: "Manrope", "Avenir Next", "Segoe UI", sans-serif;
   color: var(--ink);
   background:
@@ -26,7 +31,7 @@ body {
 }
 
 .chat-page {
-  min-height: 100vh;
+  height: 100%;
   display: flex;
   justify-content: center;
   padding: 0;
@@ -34,7 +39,7 @@ body {
 
 .chat-shell {
   width: min(900px, 100%);
-  min-height: 100vh;
+  height: 100%;
   display: grid;
   grid-template-rows: auto 1fr auto;
   background: transparent;
@@ -90,10 +95,37 @@ body {
 .chat-messages {
   padding: 16px 20px 20px;
   overflow-y: auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
   scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.chat-messages::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.chat-messages.scrolling {
+  scrollbar-width: thin;
+  scrollbar-color: #8a8074 #e6dfd5;
+}
+
+.chat-messages.scrolling::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.chat-messages.scrolling::-webkit-scrollbar-track {
+  background: #e6dfd5;
+}
+
+.chat-messages.scrolling::-webkit-scrollbar-thumb {
+  background: #8a8074;
+  border-radius: 999px;
 }
 
 .message-row {
@@ -226,6 +258,26 @@ body {
   grid-template-columns: 1fr auto;
   align-items: end;
   gap: 10px;
+}
+
+.composer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.composer-actions .btn-outline-secondary {
+  border-radius: 13px;
+  border: 1px solid #d9d1c6;
+  background: #fff;
+  color: #5c5247;
+  font-weight: 600;
+}
+
+.composer-actions .btn-outline-secondary:hover {
+  background: #f6efe5;
+  border-color: #cdbda9;
+  color: #3a342d;
 }
 
 .chat-composer .form-control {

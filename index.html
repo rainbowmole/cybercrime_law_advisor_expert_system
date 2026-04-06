@@ -43,7 +43,12 @@
               placeholder="Describe what happened..."
               aria-label="Type your message"
             ></textarea>
-            <button id="sendBtn" class="btn btn-dark" type="submit">Send</button>
+            <div class="composer-actions">
+              <button id="cancelEditBtn" class="btn btn-outline-secondary" type="button" style="display:none;">
+                Cancel edit
+              </button>
+              <button id="sendBtn" class="btn btn-dark" type="submit">Send</button>
+            </div>
           </form>
         </footer>
       </section>
