@@ -100,3 +100,10 @@ GitHub Pages Deployment
 Live URL pattern
 - Project site: `https://rainbowmole.github.io/cybercrime_law_advisor_expert_system/`
 - If the repository name changes, the Pages URL changes with it.
+
+System Scope & Limitations
+- Static browser application with no backend or server dependencies
+- Rule-based forward-chaining inference engine with deterministic matches
+- Academic prototype for educational purposes only
+- Philippine cybercrime focus based on the included legal categories
+- No live API integration, web scraping, or dynamic legal database updates

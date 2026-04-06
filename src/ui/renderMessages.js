@@ -106,5 +106,7 @@ export function renderMessages(state, hooks) {
     box.appendChild(row);
   }
 
-  box.scrollTop = box.scrollHeight;
+  window.requestAnimationFrame(() => {
+    box.scrollTop = box.scrollHeight;
+  });
 }
