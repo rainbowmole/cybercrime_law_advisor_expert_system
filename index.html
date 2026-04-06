@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALAS Chat - Cybercrime Situation Advisor</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="chat-page">
+      <section class="chat-shell" aria-label="ALAS Legal Chatbot">
+        <header class="chat-header">
+          <div>
+            <h1 class="chat-title">ALAS</h1>
+            <p class="chat-subtitle">Cybercrime Situation Advisor</p>
+          </div>
+          <div class="chat-actions">
+            <button id="restartBtn" class="btn btn-primary btn-sm" type="button">Start Over</button>
+          </div>
+        </header>
+
+        <section id="messages" class="chat-messages" aria-live="polite" aria-label="Conversation"></section>
+
+        <footer class="chat-composer-wrap">
+          <p class="chat-disclaimer">
+            For academic purposes only. This is not legal advice.
+          </p>
+          <form id="composerForm" class="chat-composer" autocomplete="off">
+            <textarea
+              id="composerInput"
+              class="form-control"
+              rows="1"
+              placeholder="Describe what happened..."
+              aria-label="Type your message"
+            ></textarea>
+            <button id="sendBtn" class="btn btn-dark" type="submit">Send</button>
+          </form>
+        </footer>
+      </section>
+    </main>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>
